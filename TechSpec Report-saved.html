@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Product Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1A202C', // Dark Charcoal
+                        secondary: '#4A5568', // Lighter Charcoal
+                        accent: '#3B82F6', // Muted Blue
+                        background: '#F8FAFC', // Soft White
+                        card: '#FFFFFF', // Pure White for cards
+                        borderLight: '#E2E8F0', // Light Gray Border
+                        code: '#F0F4F8', // Light blue-gray for code blocks
+                        codeText: '#2D3748', // Darker gray for code text
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.01)' },
+                        },
+                        backgroundShift: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        }
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 0.6s ease-out forwards',
+                        pulseSubtle: 'pulseSubtle 2s infinite ease-in-out',
+                        backgroundShift: 'backgroundShift 20s ease infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #F8FAFC, #E0F2FE, #F0F4F8);
+            background-size: 400% 400%;
+            animation: backgroundShift 20s ease infinite;
+            color: theme('colors.primary');
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            color: theme('colors.primary');
+        }
+
+        .section-heading {
+            border-bottom: 2px solid theme('colors.accent');
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .section-heading::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 20px;
+            height: 2px;
+            background-color: theme('colors.primary');
+        }
+
+        .card {
+            background-color: theme('colors.card');
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08), 0 16px 30px rgba(0, 0, 0, 0.05);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, theme('colors.accent'), theme('colors.primary'));
+            opacity: 0.7;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        th, td {
+            padding: 0.9rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid theme('colors.borderLight');
+        }
+        th {
+            background-color: theme('colors.accent');
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.875rem;
+        }
+        tr:nth-child(even) {
+            background-color: theme('colors.background');
+        }
+        tr:hover {
+            background-color: theme('colors.borderLight');
+            transition: background-color 0.2s ease;
+        }
+        td:first-child {
+            font-weight: 500;
+            color: theme('colors.secondary');
+        }
+
+        a {
+            color: theme('colors.accent');
+            text-decoration: none;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        a:hover {
+            color: theme('colors.primary');
+        }
+        a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: theme('colors.primary');
+            transition: width 0.3s ease-out;
+        }
+        a:hover::after {
+            width: 100%;
+        }
+
+        .code-block {
+            background-color: theme('colors.code');
+            color: theme('colors.codeText');
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+            margin-bottom: 0.75rem;
+            overflow-x: auto;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        ul li {
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+        ul li::before {
+            content: '•';
+            color: theme('colors.accent');
+            position: absolute;
+            left: -1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10 lg:p-16 antialiased">
+    <div class="max-w-4xl mx-auto space-y-8 animate-fadeInUp">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-display font-extrabold leading-tight tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-4">
+                Technical Product Report
+            </h1>
+            <p class="text-lg md:text-xl text-secondary max-w-2xl mx-auto">
+                Comprehensive overview of product specifications, compliance, and lifecycle.
+            </p>
+        </header>
+
+        <section class="mb-12">
+            <div class="card p-6 md:p-8 animate-pulseSubtle">
+                <h2 class="text-2xl font-display font-bold mb-4 text-primary">Product Context</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm md:text-base">
+                    <div>
+                        <p class="text-secondary font-medium">Brand:</p>
+                        <p class="font-semibold text-primary">Enceinte à climat constant HPPeco</p>
+                    </div>
+                    <div>
+                        <p class="text-secondary font-medium">Model:</p>
+                        <p class="font-semibold text-primary">Étuves universelles U</p>
+                    </div>
+                    <div>
+                        <p class="text-secondary font-medium">Serial Number:</p>
+                        <p class="font-mono text-primary italic">Not Provided</p>
+                    </div>
+                    <div>
+                        <p class="text-secondary font-medium">Product Type:</p>
+                        <p class="font-semibold text-primary">Étuves</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="space-y-12">
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Product Identification</h2>
+                <p class="mb-4">This section details the primary identification attributes of the product line, establishing a clear reference for further technical analysis.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 bg-card rounded-lg shadow-sm border border-borderLight hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-display font-semibold text-accent mb-2">Product Brand</h3>
+                        <p class="text-lg text-primary">Enceinte à climat constant HPPeco</p>
+                    </div>
+                    <div class="p-5 bg-card rounded-lg shadow-sm border border-borderLight hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-display font-semibold text-accent mb-2">Product Model</h3>
+                        <p class="text-lg text-primary">Étuves universelles U</p>
+                    </div>
+                    <div class="p-5 bg-card rounded-lg shadow-sm border border-borderLight hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-display font-semibold text-accent mb-2">Serial Number</h3>
+                        <p class="font-mono text-lg text-secondary italic">Not Provided</p>
+                    </div>
+                    <div class="p-5 bg-card rounded-lg shadow-sm border border-borderLight hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-display font-semibold text-accent mb-2">Product Type</h3>
+                        <p class="text-lg text-primary">Étuves</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Technical Specifications</h2>
+                <p class="mb-6">Detailed technical specifications for the two primary product types are outlined below, highlighting key performance and design characteristics.</p>
+
+                <div class="card p-6 mb-8">
+                    <h3 class="text-2xl font-display font-bold text-primary mb-4">Enceinte à climat constant HPPeco</h3>
+                    <ul class="list-none space-y-3 pl-0">
+                        <li><strong>Technology:</strong> Peltier-based cooling and heating, offering up to 90% more energy efficiency than compressor-cooled devices and requiring almost no maintenance.</li>
+                        <li><strong>Temperature Range:</strong>
+                            <ul class="list-none pl-4 mt-1">
+                                <li>0 °C to +70 °C (for HPP110eco-HPP1060eco models)</li>
+                                <li>-10 °C to +60 °C (for HPP1400eco & HPP2200eco models)</li>
+                                <li>Display resolution: 0.1 °C</li>
+                            </ul>
+                        </li>
+                        <li><strong>Humidity Range:</strong> 10 % to 90 % RH, with active digital humidification and dehumidification control.</li>
+                        <li><strong>Control:</strong> TwinDISPLAY controller and AtmoCONTROL software for advanced programming (including ramps) and data logging for up to 10 years.</li>
+                        <li><strong>Interior and Exterior:</strong> Constructed from corrosion-resistant, easy-to-clean stainless steel.</li>
+                        <li><strong>Doors:</strong> Standard insulated double doors with an inner glass door to prevent contamination and temperature fluctuations, and an outer stainless steel door.</li>
+                        <li><strong>Volume:</strong> Available in 7 model sizes, ranging from 108 to 2140 liters.</li>
+                        <li><strong>Options:</strong> LED lighting modules (cold white, warm, or combined light) are available for specific applications like seed germination.</li>
+                    </ul>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="text-2xl font-display font-bold text-primary mb-4">Étuves universelles U</h3>
+                    <ul class="list-none space-y-3 pl-0">
+                        <li><strong>Temperature Range:</strong> From at least 5 °C above ambient temperature up to +300 °C.</li>
+                        <li><strong>Convection:</strong>
+                            <ul class="list-none pl-4 mt-1">
+                                <li>Natural convection (UN models)</li>
+                                <li>Forced air circulation (UF models)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Control:</strong> Adaptive multifunctional digital microprocessor PID controller with a TFT color display (SingleDISPLAY or TwinDISPLAY), digital timer, and SetpointWAIT function (ensures process starts only after setpoint temperature is reached).</li>
+                        <li><strong>Materials:</strong> High-quality, corrosion-resistant, and easy-to-maintain stainless steel interior and exterior casing.</li>
+                        <li><strong>Volumes:</strong> Available in 9 model sizes, ranging from 32 to 1060 liters.</li>
+                        <li><strong>Communication:</strong> Ethernet LAN and USB interfaces, with AtmoCONTROL software for programming and documentation.</li>
+                        <li><strong>Standard Equipment:</strong> Includes a factory calibration certificate (calibrated at +160 °C for UN ovens).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Compliance & Safety</h2>
+                <p class="mb-4">Adherence to international standards and rigorous safety protocols are paramount for product reliability and user protection.</p>
+                <ul class="list-none space-y-3 pl-0">
+                    <li><strong>Certifications:</strong> Memmert is certified according to <span class="font-mono">DIN EN ISO 13485</span> (medical devices) and <span class="font-mono">DIN EN ISO 9001</span>. Many products are classified as medical devices under European Directive <span class="font-mono">93/42/EEC</span>.</li>
+                    <li><strong>Testing Standards:</strong> Devices meet the strict requirements of <span class="font-mono">DIN 12880:2007-05</span> for ovens and incubators, which involves a higher number of measurement points for temperature homogeneity verification.</li>
+                    <li><strong>Integrated Safety:</strong> Features an electronic thermal safety device, a mechanical temperature limiter, and an integrated self-diagnosis system.</li>
+                    <li><strong>Protection:</strong> Complies with <span class="font-mono">EN 61010-1</span> (<span class="font-mono">IEC 61010-1</span>) and <span class="font-mono">EN 61010-2-010</span>. Radio frequency protection is in accordance with <span class="font-mono">VDE 0875 Class B, group 1</span>.</li>
+                    <li><strong>Warnings:</strong> Memmert ovens are not explosion-protected and do not comply with corporate regulations <span class="font-mono">VBG 24</span>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Installation Requirements</h2>
+                <p class="mb-4">Proper installation is critical for optimal performance and safety. Adhere to the following guidelines.</p>
+                <ol class="list-decimal space-y-3 pl-0">
+                    <li><strong>Location:</strong> Must be flat, horizontal, and structurally sound to support the device's weight.</li>
+                    <li><strong>Clearances:</strong> Recommended minimum clearances: 15 cm at the rear, 20 cm from the ceiling, and 5 cm on the sides.</li>
+                    <li><strong>Power Supply:</strong> Requires an adequate power outlet (e.g., 230 V or 115 V, 50/60 Hz depending on model). Electrical system must comply with local requirements (e.g., DIN VDE 0100 with a residual current device in Germany). Maximum connection length is 15 m.</li>
+                    <li><strong>Ambient Conditions:</strong> Ambient temperature range of +5 °C to +40 °C and maximum relative humidity of 80% (non-condensing). Maximum installation altitude is 2000 m above sea level.</li>
+                    <li><strong>Transport:</strong> Devices must be transported in an upright position.</li>
+                    <li><strong>Mounting/Stacking:</strong> Some models support wall mounting with brackets or stacking, with specific instructions provided for each.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Maintenance & Service</h2>
+                <p class="mb-4">Regular maintenance ensures product longevity and consistent performance. Memmert offers comprehensive support.</p>
+                <ul class="list-none space-y-3 pl-0">
+                    <li><strong>Preventive Maintenance:</strong> Annual professional servicing by authorized Memmert technicians is recommended.</li>
+                    <li><strong>Cleaning:</strong> Detailed cleaning instructions are available in the user manual. Metal surfaces can be cleaned with suitable products.</li>
+                    <li><strong>Maintenance Contracts:</strong> Memmert offers contracts to reduce costs and minimize breakdown risks.</li>
+                    <li><strong>Included Services:</strong> Visual inspections, functional tests of mechanical components (doors, seals, latches), filter replacement (sterile or HEPA), and verification of electrical/electromechanical components (exhaust flaps, servo motors, fans, contactors, mains switches).</li>
+                    <li><strong>Calibration:</strong> Regular calibration is crucial. Memmert offers calibration services to check for deviations in setpoint temperature, humidity, CO2 gassing, or pressure.</li>
+                    <li><strong>Technical Support:</strong> Memmert provides technical support, spare parts, repair services, commissioning, qualification services (IQ/OQ/PQ), and customer training. Contact authorized after-sales service or the Memmert factory for breakdowns.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Lifecycle</h2>
+                <p class="mb-4">Memmert products are designed for durability and sustainability throughout their entire lifecycle.</p>
+                <ul class="list-none space-y-3 pl-0">
+                    <li><strong>Durability:</strong> High-quality stainless steel construction ensures a long lifespan.</li>
+                    <li><strong>Energy Efficiency:</strong> The HPPeco series is highlighted for its energy efficiency through Peltier technology, reducing power consumption.</li>
+                    <li><strong>Innovation:</strong> Memmert is committed to continuous development of control technology and heating/cooling systems, focusing on future innovations.</li>
+                    <li><strong>End-of-Life:</strong> Memmert provides WEEE registration numbers (e.g., <span class="font-mono">DE 66812464</span>) for responsible product management at end-of-life.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-3xl font-display font-bold section-heading">Sources Used</h2>
+                <p class="mb-4">The following external resources were referenced during the compilation of this technical report:</p>
+                <div class="card p-6">
+                    <ul class="list-none space-y-2 pl-0 text-sm md:text-base">
+                        <li><a href="https://www.camlab.co.uk/Memmert-HPPeco-Constant-Climate-Chamber-c3132.aspx" target="_blank" rel="noopener noreferrer">camlab.co.uk/Memmert-HPPeco-Constant-Climate-Chamber-c3132.aspx</a></li>
+                        <li><a href="https://www.becthai.com/upload/products/HPPeco_brochure_en.pdf" target="_blank" rel="noopener noreferrer">becthai.com/upload/products/HPPeco_brochure_en.pdf</a></li>
+                        <li><a href="https://www.memmert.com/products/constant-climate-chambers/hp-h-series/hppeco/" target="_blank" rel="noopener noreferrer">memmert.com/products/constant-climate-chambers/hp-h-series/hppeco/</a></li>
+                        <li><a href="https://www.lms-germany.de/en/incubators-constant-climate-chambers-sterilisers/memmert-hppeco-constant-climate-chambers.html" target="_blank" rel="noopener noreferrer">lms-germany.de/en/incubators-constant-climate-chambers-sterilisers/memmert-hppeco-constant-climate-chambers.html</a></li>
+                        <li><a href="https://www.memmertusa.com/wp-content/uploads/memmert-hpp-eco.pdf" target="_blank" rel="noopener noreferrer">memmertusa.com/wp-content/uploads/memmert-hpp-eco.pdf</a></li>
+                        <li><a href="https://www.memmert-ce.com/wp-content/uploads/sites/4/2016/10/Memmert_HPPeco_GB.pdf" target="_blank" rel="noopener noreferrer">memmert-ce.com/wp-content/uploads/sites/4/2016/10/Memmert_HPPeco_GB.pdf</a></li>
+                        <li><a href="https://www.hettichlab.com/en/products/incubators/constant-climate-chamber-hppeco" target="_blank" rel="noopener noreferrer">hettichlab.com/en/products/incubators/constant-climate-chamber-hppeco</a></li>
+                        <li><a href="https://www.laboandco.com/produits/enceinte-climatique-memmert-hppeco/" target="_blank" rel="noopener noreferrer">laboandco.com/produits/enceinte-climatique-memmert-hppeco/</a></li>
+                        <li><a href="https://www.etalonnage-maroc.com/wp-content/uploads/2021/08/Chambre-climatique-Memmert-HPPeco.pdf" target="_blank" rel="noopener noreferrer">etalonnage-maroc.com/wp-content/uploads/2021/08/Chambre-climatique-Memmert-HPPeco.pdf</a></li>
+                        <li><a href="https://www.memmert.com/products/drying-ovens/u-series/universa/" target="_blank" rel="noopener noreferrer">memmert.com/products/drying-ovens/u-series/universa/</a></li>
+                        <li><a href="https://www.memmert.be/en/universa/" target="_blank" rel="noopener noreferrer">memmert.be/en/universa/</a></li>
+                        <li><a href="https://www.memmertusa.com/product/drying-ovens/universa-drying-oven/" target="_blank" rel="noopener noreferrer">memmertusa.com/product/drying-ovens/universa-drying-oven/</a></li>
+                        <li><a href="https://www.fishersci.com/shop/products/memmert-universa-drying-ovens-thermostatically-controlled-forc-2/p-4757657" target="_blank" rel="noopener noreferrer">fishersci.com/shop/products/memmert-universa-drying-ovens-thermostatically-controlled-forc-2/p-4757657</a></li>
+                        <li><a href="https://manualslib.fr/manual/1202860/Memmert-Universa.html" target="_blank" rel="noopener noreferrer">manualslib.fr/manual/1202860/Memmert-Universa.html</a></li>
+                        <li><a href="https://www.manualslib.com/manual/1202860/Memmert-Universa.html?page=19#manual" target="_blank" rel="noopener noreferrer">manualslib.com/manual/1202860/Memmert-Universa.html?page=19#manual</a></li>
+                        <li><a href="https://www.memmert.com/compliance-safety-standards/" target="_blank" rel="noopener noreferrer">memmert.com/compliance-safety-standards/</a></li>
+                        <li><a href="https://www.memmert.com/installation-and-transport/" target="_blank" rel="noopener noreferrer">memmert.com/installation-and-transport/</a></li>
+                        <li><a href="https://www.memmert.com/service-and-maintenance/" target="_blank" rel="noopener noreferrer">memmert.com/service-and-maintenance/</a></li>
+                        <li><a href="https://www.memmert.com/the-lifespan-of-a-memmert-appliance/" target="_blank" rel="noopener noreferrer">memmert.com/the-lifespan-of-a-memmert-appliance/</a></li>
+                        <li><a href="https://www.memmert.com/end-of-life-disposal/" target="_blank" rel="noopener noreferrer">memmert.com/end-of-life-disposal/</a></li>
+                        <li><a href="https://www.scribd.com/document/365113941/Memmert-Manual-Oven-U" target="_blank" rel="noopener noreferrer">scribd.com/document/365113941/Memmert-Manual-Oven-U</a></li>
+                        <li><a href="https://www.manualslib.com/manual/1202860/Memmert-Universa.html?page=10#manual" target="_blank" rel="noopener noreferrer">manualslib.com/manual/1202860/Memmert-Universa.html?page=10#manual</a></li>
+                        <li><a href="https://www.memmertusa.com/product/constant-climate-chambers/hppeco-constant-climate-chamber/" target="_blank" rel="noopener noreferrer">memmertusa.com/product/constant-climate-chambers/hppeco-constant-climate-chamber/</a></li>
+                        <li><a href="https://www.memmert.com/downloads/operating-manuals/?productline=HPPeco" target="_blank" rel="noopener noreferrer">memmert.com/downloads/operating-manuals/?productline=HPPeco</a></li>
+                        <li><a href="https://www.memmert.com/downloads/operating-manuals/?productline=U" target="_blank" rel="noopener noreferrer">memmert.com/downloads/operating-manuals/?productline=U</a></li>
+                        <li><a href="https://www.memmert.com/download/brochure/HPPeco_brochure_EN.pdf" target="_blank" rel="noopener noreferrer">memmert.com/download/brochure/HPPeco_brochure_EN.pdf</a></li>
+                        <li><a href="https://www.memmert.com/download/brochure/U_brochure_EN.pdf" target="_blank" rel="noopener noreferrer">memmert.com/download/brochure/U_brochure_EN.pdf</a></li>
+                        <li><a href="https://www.memmert.com/news-updates/news/detail/memmert-drying-ovens-for-all-industrial-applications/" target="_blank" rel="noopener noreferrer">memmert.com/news-updates/news/detail/memmert-drying-ovens-for-all-industrial-applications/</a></li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
